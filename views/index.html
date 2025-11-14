@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <h1>Data Saldo Pegawai</h1>
+    <table border="1">
+        <tr>
+            <th>Nama</th>
+            <th>Alamat</th>
+            <th>Saldo</th>
+        </tr>
+        {{ range . }}
+        <tr>
+            <td>{{ .Pegawai.Nama }}</td>
+            <td>{{ .Pegawai.Alamat }}</td>
+            <td>
+                <table border="1">
+                    <tr>
+                        <th>Pemasukan</th>
+                        <th>Pengeluaran</th>
+                    </tr>
+                    {{ range .Saldo }}
+                    <tr>
+                        <td>{{ .Pemasukan }}</td>
+                        <td>{{ .Pengeluaran }}</td>
+                    </tr>
+                    {{ end }}
+                </table>
+            </td>
+        </tr>
+        {{ end }}
+    </table>
+</body>
+
+</html>

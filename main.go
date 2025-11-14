@@ -1,12 +1,14 @@
 package main
 
 import (
-	"fmt"
 	"net/http"
-	pegawai "project3/controller/pegawai"
+	pegawai "project3/app/controller/pegawai"
+	saldopegawai "project3/app/controller/saldo_pegawai"
+	"project3/db"
 )
 
 func main() {
+	db.Init()
 	http.HandleFunc("/pegawai", func(res http.ResponseWriter, req *http.Request) {
 		switch req.Method {
 		case "GET":
@@ -24,13 +26,13 @@ func main() {
 	http.HandleFunc("/saldo-pegawai", func(res http.ResponseWriter, req *http.Request) {
 		switch req.Method {
 		case "GET":
-			fmt.Fprintln(res, "Mengambil saldo pegawai")
+			saldopegawai.GetSaldoAllPegawai(res, req)
 		case "POST":
-			fmt.Fprintln(res, "Menambah saldo pegawai")
+			saldopegawai.PostSaldoPegawai(res, req)
 		case "PUT":
-			fmt.Fprintln(res, "Memperbarui saldo pegawai")
+			saldopegawai.PutSaldoPegawai(res, req)
 		case "DELETE":
-			fmt.Fprintln(res, "Menghapus saldo pegawai")
+			saldopegawai.DeleteSaldoPegawai(res, req)
 		default:
 			http.Error(res, "Metode tidak diizinkan", http.StatusMethodNotAllowed)
 		}

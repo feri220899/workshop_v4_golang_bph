@@ -1,3 +1,0 @@
-# project3/controller/pegawai
-controller\pegawai\put_pegawai.go:27:20: undefined: DataPegawai
-controller\pegawai\put_pegawai.go:30:4: undefined: DataPegawai
