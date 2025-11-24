@@ -1,5 +1,13 @@
 version: '3.9'
 services:
+  app:
+    image: project3-go:latest
+    environment:
+      - DATABASE_URL=${DATABASE_URL}
+    ports:
+      - "8080:8080"
+    networks:
+      - mynet
   db:
     image: postgres:14
     environment:
@@ -10,6 +18,25 @@ services:
       - "5433:5432"
     volumes:
       - db_data:/var/lib/postgresql/data
-
+    networks:
+      - mynet
+  sonarqube:
+    image: sonarqube:latest
+    container_name: sonarqube
+    ports:
+      - "9000:9000"
+    restart: always
+    volumes:
+      - sonar_data:/opt/sonarqube/data
+      - sonar_logs:/opt/sonarqube/logs
+      - sonar_extensions:/opt/sonarqube/extensions
+    networks:
+      - mynet
 volumes:
   db_data:
+  sonar_data:
+  sonar_logs:
+  sonar_extensions:
+networks:
+  mynet:
+    external: true

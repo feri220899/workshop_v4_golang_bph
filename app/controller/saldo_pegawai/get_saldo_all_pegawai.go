@@ -3,8 +3,8 @@ package saldopegawai
 import (
 	"html/template"
 	"net/http"
+	pegawaimodel "project3/app/model"
 	"project3/db"
-	pegawaimodel "project3/model"
 )
 
 type GetPegawaiWithAllSaldoResponse struct {

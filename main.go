@@ -2,6 +2,7 @@ package main
 
 import (
 	"net/http"
+	"project3/app/config"
 	pegawai "project3/app/controller/pegawai"
 	saldopegawai "project3/app/controller/saldo_pegawai"
 	"project3/db"
@@ -9,33 +10,13 @@ import (
 
 func main() {
 	db.Init()
-	http.HandleFunc("/pegawai", func(res http.ResponseWriter, req *http.Request) {
-		switch req.Method {
-		case "GET":
-			pegawai.GetPegawai(res, req)
-		case "POST":
-			pegawai.PostPegawai(res, req)
-		case "PUT":
-			pegawai.PutPegawai(res, req)
-		case "DELETE":
-			pegawai.DeletePegawai(res, req)
-		default:
-			http.Error(res, "Metode tidak diizinkan", http.StatusMethodNotAllowed)
-		}
-	})
-	http.HandleFunc("/saldo-pegawai", func(res http.ResponseWriter, req *http.Request) {
-		switch req.Method {
-		case "GET":
-			saldopegawai.GetSaldoAllPegawai(res, req)
-		case "POST":
-			saldopegawai.PostSaldoPegawai(res, req)
-		case "PUT":
-			saldopegawai.PutSaldoPegawai(res, req)
-		case "DELETE":
-			saldopegawai.DeleteSaldoPegawai(res, req)
-		default:
-			http.Error(res, "Metode tidak diizinkan", http.StatusMethodNotAllowed)
-		}
-	})
+	config.Route("GET", "/pegawai", pegawai.GetPegawai)
+	config.Route("POST", "/create-pegawai", pegawai.PostPegawai)
+	config.Route("PUT", "/update-pegawai", pegawai.PutPegawai)
+	config.Route("DELETE", "/delete-pegawai", pegawai.DeletePegawai)
+	config.Route("GET", "/saldo-pegawai", saldopegawai.GetSaldoAllPegawai)
+	config.Route("POST", "/create-saldo-pegawai", saldopegawai.PostSaldoPegawai)
+	config.Route("PUT", "/update-saldo-pegawai", saldopegawai.PutSaldoPegawai)
+	config.Route("DELETE", "/delete-saldo-pegawai", saldopegawai.DeleteSaldoPegawai)
 	http.ListenAndServe(":8080", nil)
 }

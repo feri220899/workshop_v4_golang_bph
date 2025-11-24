@@ -14,6 +14,7 @@ var DB *sql.DB
 func Init() {
 	env.LoadEnvFile(".env")
 	connection_string := env.GetEnv("DATABASE_URL", "")
+	fmt.Println("Connecting to database with connection string:", connection_string)
 	fmt.Println(connection_string)
 	var err error
 	DB, err = sql.Open("postgres", connection_string)
